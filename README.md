@@ -1,56 +1,92 @@
-# Welcome to your Expo app 👋
+# Offline Expense Tracker (Prototype)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A lightweight, offline-first personal finance mobile application built with **React Native**, **Expo Router**, and **SQLite** for Android. Designed for completely local usage without requiring cloud deployment or an internet connection.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **Custom Salary Cycles:** Track income and spending across custom date cycles (e.g., the 20th of the current month to the 20th of the next month) with automatic end-date calculation and remaining balance progress indicators.
+- **Daily Expense Tracking:** Log individual expenses with title, amount, date, and optional notes, with real-time daily totals.
+- **Actual Daily History (Not Averages):** Review past and active cycles grouped by date (`SUM` per day) and drill down into any specific day to inspect or delete entries.
+- **Parallel Reserve Funds:** Manage independent reserve funds alongside your main salary cycle (pre-seeded with a **Charity Fund**, plus the ability to add/remove custom funds).
+- **Standalone Bhaat / Meal Counter:** An independent counter decoupled from the main salary cycle. Includes `+1 Day`, `-1` (undo), editable daily unit rate, real-time total calculation, and one-tap reset.
+- **Offline Backup & Restore:** Export and import application data in JSON format for safe local backups.
+- **Web Preview Support:** Includes a platform-aware storage adapter (`localStorage`) and a mobile frame wrapper so the prototype can be previewed cleanly in a browser while running native SQLite on Android.
 
-   ```bash
-   npm install
-   ```
+## Tech Stack
 
-2. Start the app
+- **Framework:** React Native (Expo + Expo Router)
+- **Language:** TypeScript
+- **Local Database:** `expo-sqlite` (Android/iOS) with `localStorage` fallback for web preview
+- **UI & Icons:** React Native StyleSheet, `@expo/vector-icons`
 
-   ```bash
-   npx expo start
-   ```
+## Project Structure
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+src/
+├── app/
+│   ├── (tabs)/
+│   │   ├── _layout.tsx        # Bottom tab navigation
+│   │   ├── index.tsx          # Home dashboard (Cycle, Today, Funds, Bhaat Counter)
+│   │   ├── history.tsx        # Cycle-based daily expense summaries
+│   │   ├── funds.tsx          # Charity & parallel reserve funds management
+│   │   └── backup.tsx         # JSON export/import screen
+│   ├── add-expense.tsx        # Modal form for adding expenses
+│   ├── day-detail/[date].tsx  # Detailed list of expenses for a specific date
+│   └── _layout.tsx            # Root layout & database initialization
+├── components/
+│   ├── WebPhoneFrame.tsx      # 9:16 mobile frame wrapper for web preview
+│   ├── CycleSummaryCard.tsx
+│   ├── TodayExpenseList.tsx
+│   ├── ParallelFundCard.tsx
+│   └── BhaatCounterCard.tsx
+├── db/
+│   ├── database.native.ts     # SQLite schema & connection (Android/iOS)
+│   ├── database.web.ts        # Web preview adapter initialization
+│   ├── webStorageAdapter.ts   # localStorage persistence for web
+│   ├── trackerService.ts      # CRUD for salary cycles & parallel funds
+│   ├── expenseService.ts      # Expense logging & daily aggregation queries
+│   └── counterService.ts      # Standalone Bhaat Counter operations
+├── types/
+│   └── models.ts              # Shared TypeScript interfaces
+└── utils/
+    ├── dateHelpers.ts         # Custom cycle end-date & formatting utilities
+    └── currency.ts            # BDT formatting utility
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Getting Started
 
-### Other setup steps
+### Prerequisites
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+- Node.js (v18+ recommended)
+- npm (or yarn)
+- Expo Go app on your Android/iOS device (optional, for mobile testing)
 
-## Learn more
+### Installation
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+git clone <your-repo-url>
+cd expense-tracker-prototype
+npm install
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Running the App
 
-## Join the community
+- **Web Preview:**
+  ```bash
+  npx expo start --web --clear
+  ```
+- **Android / Expo Go:**
+  ```bash
+  npx expo start
+  ```
+  Scan the QR code with the **Expo Go** app on your phone, or press `a` to open in an Android emulator.
 
-Join our community of developers creating universal apps.
+### Scripts
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- `npm run lint` — Run Expo ESLint checks
+- `npx tsc --noEmit` — Run TypeScript typechecking
+
+## License
+
+This project is licensed under the terms of the [LICENSE](LICENSE) file.
+"# expense-tracker-prototype" 
